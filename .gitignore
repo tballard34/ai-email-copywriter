@@ -11,7 +11,9 @@ output-writer/*
 output_research/*
 output_copy/*
 output_writer/*
-pipeline_output/*
+pipeline_output/archive/cam-2/*
+!pipeline_output/archive/cam-2/pipeline_20250420_130936/
+!pipeline_output/archive/cam-2/pipeline_20250420_130936/**
 
 # Test directories
 tests/test-keys/*
