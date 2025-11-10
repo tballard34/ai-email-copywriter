@@ -1,0 +1,108 @@
+# Input data and research files
+input-research/archive/*
+input_research/*
+
+# Output directories
+output-csvs/*
+output-emails/*
+output-research/*
+output-copy/*
+output-writer/*
+output_research/*
+output_copy/*
+output_writer/*
+pipeline_output/*
+
+# Test directories
+tests/test-keys/*
+personal_tests/*
+
+# Python virtual environment
+venv/
+env/
+.env/
+.venv/
+ENV/
+
+# Environment files
+.env.backup
+*.env.backup
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+log/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# CSV data files (except sample/template files)
+*.csv
+!*template*.csv
+!*sample*.csv
+
+# JSON data files (except config)
+*.json
+!*config*.json
+!package*.json
+
+# Scripts and utilities
+run_pipeline.py
+test_*.py
+*_test.py
+
+# Documentation and plans
+*.md
+!README.md
+
+# Main module files
+email_agent/__main__.py
+
+# But keep prompts and config files
+!email_agent/config/**/*.yaml
+!email_agent/config/**/*.yml
+!**/prompts/**/*.py
+!**/config/**/*.yaml
+!**/config/**/*.yml
+!email_agent/config/**/*.py

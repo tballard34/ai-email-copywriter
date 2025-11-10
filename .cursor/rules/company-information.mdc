@@ -1,0 +1,239 @@
+---
+description: Company Information for SalesEQ. Useful if you want to know background information. This was our applicaiton to Y-Combinator (YC) for the Spring 2024 batch.
+globs: 
+alwaysApply: false
+---
+# SalesEQ Company Information (Y-combinator appication)
+
+YC App Summer 2025
+Founders
+How long have the founders known one another and how did you meet? Have any of the founders not met in person?
+Danny & Max -> 21 years
+Danny & Trent -> 11 years
+Trent & Max -> 13 years
+TLDR
+Lifelong friends, Roommates, Business Partners, Gym Buddies, Accountability constituents
+Danny & Max met on the school bus after the first day of Kindergarten. Everyone else had got off, Danny and Max were the only ones at the last stop. After that, they realized they lived around 50 feet from each other. Danny and Max then hung out almost every day after school. Fast forward 20 years, they live together in downtown Miami.
+
+Danny & Trent met in high school, where they would find themselves as lab partners in Chemistry & Physics class from Sophomore year to Senior year. They both went to the University of Virginia where they would become gym partners for all 4 years of college (5 days a week) and roommates their 4th year. After graduating, they both started e-commerce businesses and worked very closely together to develop business technology and SOPs. After this they would enter the SaaS realm together as business partners, learning and pivoting long the way
+
+Trent & Max met in middle school where they would find themselves as partners in Spanish class.  In college, although at separate schools the two and Danny would make visits to each other on weekends throughout the semesters. Over the summer, Max, Trent, and Danny would go to New York for a weekend to take advantage of Trents sisters' open apartment. After college, Trent and Max met regularly (both being in northern VA) to nerd out over personal projects and technology. They then both took the move to join Danny in Miami Trent following Max.
+
+After graduating in 2022, the three would meet weekly to set goals and hold each other accountable.
+
+Earlier this year, the three traveled to South America to visit Trent's sister's boyfriend Felipe (Palomma, YC W23) and experience the Latin American culture.
+They have all been lifelong friends.
+
+
+Who writes code, or does other technical work on your product? Was any of it done by a non-founder? Please explain.
+Trent, Max & Danny, all technical work done by founders
+Trent handles the backend for SalesEQ with a Master’s degree in computer science (focus in ML) and experience as a software engineer at Invisible Technologies (OpenAIs #1 partner by revenue) & Capital One.
+Max handles the frontend for SalesEQ with a B.S in Computer Science and experience building full-stack, Modern Web Apps for commercial companies & government agencies (examples: https://www.salesblaster.ai/, https://www.steely.cc/)
+Danny has picked up coding and created scripts for mass personalized cold email outreaches, creating our landing page/marketing content, & helped improve the UI/UX our our core product
+
+
+Are you looking for a cofounder?
+No.
+
+
+Founder Video
+Please record a one minute video introducing the founder(s).
+Missing
+
+
+Company
+Company name
+SalesEQ
+Describe what your company does in 50 characters or less.
+AI that shows how top reps win deals
+
+
+Company URL, if any
+https://www.getsaleseq.com/
+
+If you have a demo, attach it below.
+Missing
+
+
+Please provide a link to the product, if any.
+https://demo.getsaleseq.com/
+
+What is your company going to make? Please describe your product and what it does or will do.
+SalesEQ is an AI-powered agentic sales intelligence platform that analyzes how top performers close deals, focusing on the qualitative aspects of sales conversations that traditional tools miss.
+Here's how it works:
+Smart Analysis: Connect your meeting platform (Zoom, Teams, Google Meet, Etc.) or upload sales call recordings (video or audio), and our AI analyzes not just what was said, but how it was said—measuring confidence, empathy, and emotional intelligence that impact deal outcomes.
+Actionable Insights:
+For Reps: Get immediate feedback on your sales conversations, with specific insights about confidence levels, empathy signals, and winning techniques.
+For Managers: See patterns across your team, identify coaching opportunities, and understand why your top performers succeed.
+Performance Tracking:
+Compare team and individual performance with EQ Score, Confidence, and Empathy metrics
+Track speaking patterns like pace, talk/listen ratio, and filler words
+View trends over time with customizable date ranges and groupings
+Export insights for team reviews and coaching sessions
+Beyond Traditional Metrics: While other tools focus on keywords and talk time, SalesEQ reveals the emotional intelligence and soft skills that actually close deals. This helps:
+New reps learn from top performers faster
+Managers coach more effectively
+Teams understand what really drives sales success
+The platform reveals why your top performers win, helping teams replicate success across every conversation while giving management unprecedented visibility into the qualitative factors that drive revenue.
+Where do you live now, and where would the company be based after YC?
+Current: Miami, FL, US → Post: Miami, FL, US
+
+
+Explain your decision regarding location.
+Miami offers:
+An Emerging Sales Tech Market: Miami is a sales hub, giving us the unique advantage of making a significant impact in a growing market.
+Lower Cost of Living: Miami’s relatively low cost of living makes it easier to attract and retain top talent while keeping our operational costs down.
+We currently live in Miami and like the idea of running the business here, but we are open to starting in SF.
+Progress
+How far along are you?
+> 89K ARR  2 Year deal in proposal stage (meeting with CRO (2/12))
+> 20,000+ personalized email campaign launched to ICP, initial results showing 3% response rate, 30% of responses book a demo, and half of those are expected to close. By the end of the campaign, we are expected to close 90 deals ranging from $10K ARR to close to $100K ARR
+> 57 Customer Interviews with personnel ranging from account executives to c-suite executives
+> 52/57 said they used the video sharing aspects of existing sales intelligence platforms more than any of their “intelligence”
+After probing, we heard a lot of the same thoughts. Here are some interesting quotes
+“I don’t really know what I would use talk time for. If I’m on a proposal call, I’m going to be talking more than a discovery call. That literally means nothing” 
+“I didn’t know there were metrics, I just like watching my sales calls and getting transcripts”
+“The “AI” is trash. I usually just copy the transcript into ChatGPT and ask questions from there”
+“The reports from [redacted} don’t really provide anything meaningful. I just end up using Salesforce and PowerBi.”
+> 55/57 said if they could add analytics into [redacted] they would be centered more around qualitative measures like tone, empathy, etc.
+How long have each of you been working on this? How much of that has been full-time? Please explain.
+> Danny: for the past two months
+> Trent & Max: joined 2 weeks ago
+>However, Danny has spent ~1+ year on the Gartner & Kaseya sales team using many of the current sales tools performing at the presidents club level. Max has been self-employed making a SaaS in the voice AI space automating inbound and outbound appointment setting calls for the last year (https://www.salesblaster.ai/). Trent currently works for Invisible Technologies, OpenAIs #1 partner helping train reasoning models.
+What tech stack are you using, or planning to use, to build this product?
+
+API
+Python FastAPI
+Application
+Recall.ai
+Zoom, Google meet, Microsoft teams API
+Models
+Pydantic
+Pytorch
+Pandas
+Langchain
+Instructor
+PGVectorScale
+Langfuse
+Jinja
+OpenAI Whisper
+AI Models (Hugging Face, ChatGPT, Claude, Gemini, any model that will work lol..)
+
+Infrastructure (AWS)
+Kubernetes
+Celery queue
+Postgres
+API Gateway
+CloudWatch
+S3
+DevOps
+Github
+AWS DevOps (CodeBuild, CodeDeploy, CodePipeline)
+Docker
+CursorAI
+Web App
+Next JS
+React
+Typescript
+Tailwind
+ShadCN
+Aceternity
+V0
+Vercel
+Chrome extension
+Plasmo
+Are people using your product?
+No.
+Do you have revenue?
+No.
+If you are applying with the same idea as a previous batch, did anything change? If you applied with a different idea, why did you pivot and what did you learn from the last idea?
+We applied multiple times before with a variety of products. The main lesson we learned is centered around distribution and validation.
+In the past, we built out products before we had customers. Sometimes spending 6+ months in isolation without talking to anyone that would actually use our product.
+
+
+That completely changed on SalesEQ. We are now distribution/sales first. Before putting significant time into our product we have conducted interviews, are running a major email campaign, & are in talks with customers.
+If you have already participated or committed to participate in an incubator, 'accelerator' or 'pre-accelerator' program, please tell us about it.
+NA
+Idea
+Why did you pick this idea to work on? Do you have domain expertise in this area? How do you know people need what you're making?
+Why?
+The gap between top performers and average reps costs companies millions in lost revenue. While working as an account executive at Gartner, Danny consistently heard from high-growth startups ($10M-$250M) that their biggest challenge wasn't generating leads or closing deals—it was understanding and replicating what made their best reps successful.
+Traditional sales tools focus on what reps say (keywords, talk time) but miss how they say it (confidence, empathy, emotional intelligence). This insight came directly from:
+Conversations with 100+ sales leaders at high-growth companies
+First-hand experience with enterprise sales enablement tools
+Observing how top performers consistently win through better emotional intelligence
+Domain Expertise:
+Our founding team combines deep sales experience with technical AI expertise:
+Danny: Top-performing Account Executive at Gartner, working directly with high-growth startups on their sales challenges. Previously drove sales success at Kaseya.
+Trent: Masters in AI/ML from UVA, built backend systems at Capital One, and currently at Invisible Technologies (OpenAIs #1 partner, Inc. 5000's #3 Fastest Growing AI Company, 2,342% growth over last 3 years).
+Max: Founded SalesBlaster AI, bringing expertise in B2B sales solutions and AI-driven automation for sales teams.
+These founders are best friends & roomates and enjoy putting long f**king hours in to make these dreams a reality over the next decade.
+Who are your competitors? What do you understand about your business that they don't?
+Competitors: Gong.io, Chorus.ai, Salesloft, Colibri.ai, Uniphore
+What we understand that our competitors don’t:
+While competitors focus on what is being said (keywords, talk time, filler words), SalesEQ analyzes how it's being said. This matters because emotional intelligence and delivery are what separate top performers from average reps. All of these platforms “AI” is basic NPL from the 2020s. These companies are too big to move quickly & although they have great distributions & sales, they are not tech first.
+Why This Matters
+Having used these tools as sales reps and leaders, we've experienced their limitations firsthand:
+Current Tools: Track surface metrics like talk time and keyword usage.
+Reality: Knowing you talked 70% of the time doesn't help you close more deals
+SalesEQ: Analyzes the qualitative factors that actually drive sales success
+Confidence levels during pricing discussions
+Empathy signals during objection handling
+Emotional intelligence throughout the conversation
+Our Unique Advantages
+Beyond Basic Metrics
+Instead of "you spoke too fast," we show how confidence patterns impact close rates
+Rather than keyword spotting, we reveal emotional intelligence patterns that drive success
+Revenue-Focused Insights
+Link qualitative performance directly to revenue outcomes
+Show exactly which behaviors separate top performers from the rest
+Actionable Intelligence
+Compare performance across teams and territories
+dentify specific behaviors that drive success in your market
+Reveal coaching opportunities based on actual performance patterns
+We're not just building another conversation analytics tool—we're revealing the human elements of sales success that other platforms miss.
+How do or will you make money? How much could you make?
+This would be an B2B SaaS with a per-seat charging model: Platform Fee, Onboarding, and Cost per seat
+Bear (10% SOM): $498mm rev/yr
+Base (30% SOM): $1.49bn rev/yr
+Bull (60% SOM): $2.99bn rev/yr
+
+Market Data:
+The sales technology market is valued at $36.65 billion rev/yr in 2023, projected to reach $104.47 billion rev/yr by 2030 (16.3% CAGR)
+Conversational AI  is valued at $10.19 billion rev/yr in 2023, expected to reach $61.69 billion rev/yr by 2032
+TAM ($99.66 billion rev/yr)
+Given the market Data above this puts this market at $46.84 billion rev/yr (sum of sales technology and conversational AI). In 5 years (at the time of our IPO) assuming at 16.3% CAGR this TAM would be $99.66 billion rev/yr
+SAM ($19.93 billion rev/yr)
+We limit our focus to high-value markets (North America and Europe) and account for the fact that our product is a subset of the sales tech market, narrowing our SAM to $19.93 billion rev/yr (20% of TAM)
+SOM ($4.98 billion rev/year)
+Assuming we could eventually capture around 25% of SAM by targeting sectors with high sales optimization needs, we estimate a SOM of $4.98 billion.
+This market consists of organizations likely to adopt detailed sales analytics and adaptive coaching tools for competitive advantage.
+What category best applies to your idea?
+B2B SaaS
+If you had any other ideas you considered applying with, please list them. One may be something we've been waiting for.
+MockSell - AI sales role play agent
+An AI role play agent impersonating a fake or real client. It can impersonate a client given input data (sales call audio and video data, CRM data, manually entered data on company/sale/client, personality characteristics, etc.) and allow the sales person to practice on the specific client they are selling to.  The AI sales role play agent could be configured and used generically in sales agent training and in sales competitions - allowing trainees to practice on their own time. Upon looking at competitors, there are companies trying to solve this, but none of them have even remotely usable solutions – the solutions are incredibly robotic, cannot be interrupted, have no humor/personality, are too business/script centric, and can only talk about generic sale scenarios. This space is wide open if someone can build an even partially viable product – and we think we can do even better than that..
+Equity
+Have you formed ANY legal entity yet?
+No
+
+
+Have you taken any investment yet?
+No
+
+
+Are you currently fundraising?
+No
+
+
+Curious
+What convinced you to apply to Y Combinator? Did someone encourage you to apply? Have you been to any YC events?
+Trent’s sister’s boyfriend Felipe Monsalve (Palomma, YC W23) mentioned the idea of applying over the dinner table while Trent, Danny, and Max were visiting him in his hometown Medellín, Colombia.
+
+
+How did you hear about Y Combinator?
+Trent originally heard about YC through his Uncle Kevin Joseph who has worked with Gary in the past and is an active investor in YC companies
+Danny heard about YC through his time at the UVA School of Commerce
+Max heard about YC through Felipe when he joined W23
+All 3 are avid watchers of YC content on YT, X, and Apple Podcasts
+

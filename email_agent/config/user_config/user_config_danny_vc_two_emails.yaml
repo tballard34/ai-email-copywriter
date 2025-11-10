@@ -1,0 +1,112 @@
+# User configuration for Danny's VC Campaign - Two Email Sequence (First 5 contacts)
+# Generates both email 1 and email 2 for the first 5 contacts
+
+# ───── v2 schema version 1 ─────
+api:
+    openai_api_key: ${OPENAI_API_KEY}
+    perplexity_api_key: ${PERPLEXITY_API_KEY}
+    deepseek_api_key: ${DEEPSEEK_API_KEY}
+    gemini_api_key: ${GEMINI_API_KEY}
+    xai_api_key: ${XAI_API_KEY}
+
+defaults:
+    llm:
+        model_provider: openai  # openai, perplexity, deepseek, gemini, xai
+        model: gpt-4o  # gpt-4o-mini, gpt-4o, gpt-4.1-mini, gpt-4.1, gpt-4.5-preview, gemini-2.0-flash, gemini-2.5-pro, grok-3-mini, grok-3-mini-fast, grok-3, grok-3-fast, deepseek-chat, deepseek-reasoner
+        temperature: 0.8
+        max_tokens: 1200
+
+    processing:
+        start_row: 0
+        end_row: 5
+        run_parallel: false
+        batch_size: 1
+
+    mode:
+        live_mode: true
+
+# This is a pipeline steps definition
+steps:
+    # Step 1: Research for first 5 contacts
+    - id: 1_1_research
+      type: research
+      overrides:
+          llm:
+                model_provider: "perplexity"
+                model: sonar
+                temperature: 0.7
+                max_tokens: 1500
+          search_depth: "medium"
+          processing:
+              start_row: 0
+              end_row: 5  # Only first 5 contacts
+              run_parallel: true
+              batch_size: 5
+          paths:
+              research:
+                  input: "input_research/fundraising/enhanced/deliverable_only_merged_contacts_emails_full-debounce.csv"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  prompt: "email_agent/config/user_config/prompts/danny/vc-campaign/research_agent/research_prompt_1.py"
+
+    # Step 2: Generate first email copy
+    - id: 1_2_copy
+      type: copy
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 5  # Only first 5 contacts
+              run_parallel: true
+              batch_size: 5
+          paths:
+              copy:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/1_1_research_output/output.csv"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  prompt: "email_agent/config/user_config/prompts/danny/vc-campaign/copy_agent/copy_prompt_email_1_try_3_caching_experience.py"
+
+    # Step 3: Generate first email final version
+    - id: 1_3_writer
+      type: writer
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 5  # Only first 5 contacts
+              run_parallel: true
+              batch_size: 5
+          paths:
+              writer:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/1_2_copy_output/*"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  spintax: "email_agent/config/user_config/email_templates/danny/email-spintax-1-dte.py"
+
+    # Step 4: Generate second email copy (follow-up)
+    - id: 2_1_copy
+      type: copy
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 5  # Only first 5 contacts
+              run_parallel: true
+              batch_size: 5
+          paths:
+              copy:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/1_3_writer_output/*"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  prompt: "email_agent/config/user_config/prompts/danny/vc-campaign/copy_agent/copy_prompt_email_2_try_1.py"
+
+    # Step 5: Generate second email final version
+    - id: 2_2_writer
+      type: writer
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 5  # Only first 5 contacts
+              run_parallel: true
+              batch_size: 5
+          paths:
+              writer:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/2_1_copy_output/*"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  spintax: "email_agent/config/user_config/email_templates/danny/email-spintax-2-dte.py"
+
+# End with the second email writer step
+end_step_id: "2_2_writer" 

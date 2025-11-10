@@ -1,0 +1,172 @@
+# User configuration for Danny's VC Campaign - Four Email Sequence (Full CSV - 434 contacts)
+# Optimized parallel processing with rate limit management
+
+# ───── v2 schema version 1 ─────
+api:
+    openai_api_key: ${OPENAI_API_KEY}
+    perplexity_api_key: ${PERPLEXITY_API_KEY}
+    deepseek_api_key: ${DEEPSEEK_API_KEY}
+    gemini_api_key: ${GEMINI_API_KEY}
+    xai_api_key: ${XAI_API_KEY}
+
+defaults:
+    llm:
+        model_provider: openai  # openai, perplexity, deepseek, gemini, xai
+        model: gpt-4o  # Using gpt-4o for quality
+        temperature: 0.8
+        max_tokens: 1200
+
+    processing:
+        start_row: 0
+        end_row: -1  # Process entire CSV
+        run_parallel: true  # Enable parallel processing
+        batch_size: 5  # Conservative default batch size
+
+    mode:
+        live_mode: true
+
+# This is a pipeline steps definition
+steps:
+    # Step 1: Research for all contacts (Perplexity has good rate limits)
+    - id: 1_1_research
+      type: research
+      overrides:
+          llm:
+                model_provider: "perplexity"
+                model: sonar
+                temperature: 0.7
+                max_tokens: 1500
+          search_depth: "medium"
+          processing:
+              start_row: 0
+              end_row: 435  # Process entire CSV
+              run_parallel: true
+              batch_size: 3  # Conservative for research API calls
+          paths:
+              research:
+                  input: "input_research/fundraising/enhanced/deliverable_only_merged_contacts_emails_full-debounce.csv"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  prompt: "email_agent/config/user_config/prompts/danny/vc-campaign/research_agent/research_prompt_1.py"
+
+    # Step 2: Generate first email copy (OpenAI has good rate limits)
+    - id: 1_2_copy
+      type: copy
+      overrides:
+          processing:
+              start_row: 0
+              end_row: -1  # Process entire CSV
+              run_parallel: true
+              batch_size: 8  # Higher batch size for copy generation
+          paths:
+              copy:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/1_1_research_output/output.csv"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  prompt: "email_agent/config/user_config/prompts/danny/vc-campaign/copy_agent/copy_prompt_email_1_try_3_caching_experience.py"
+
+    # Step 3: Generate first email final version (Writer steps are typically faster)
+    - id: 1_3_writer
+      type: writer
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 435  # Process entire CSV
+              run_parallel: true
+              batch_size: 10  # Higher batch size for writer steps
+          paths:
+              writer:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/1_2_copy_output/*"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  spintax: "email_agent/config/user_config/email_templates/danny/email-spintax-1-dte.py"
+
+    # Step 4: Generate second email copy (follow-up)
+    - id: 2_1_copy
+      type: copy
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 435  # Process entire CSV
+              run_parallel: true
+              batch_size: 8  # Consistent with other copy steps
+          paths:
+              copy:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/1_3_writer_output/*"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  prompt: "email_agent/config/user_config/prompts/danny/vc-campaign/copy_agent/copy_prompt_email_2_try_1.py"
+
+    # Step 5: Generate second email final version
+    - id: 2_2_writer
+      type: writer
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 435  # Process entire CSV
+              run_parallel: true
+              batch_size: 10  # Higher batch size for writer steps
+          paths:
+              writer:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/2_1_copy_output/*"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  spintax: "email_agent/config/user_config/email_templates/danny/email-spintax-2-dte.py"
+
+    # Step 6: Generate third email copy (case study approach)
+    - id: 3_1_copy
+      type: copy
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 435  # Process entire CSV
+              run_parallel: true
+              batch_size: 8  # Consistent with other copy steps
+          paths:
+              copy:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/2_2_writer_output/*"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  prompt: "email_agent/config/user_config/prompts/danny/vc-campaign/copy_agent/copy_prompt_email_3_try_1.py"
+
+    # Step 7: Generate third email final version
+    - id: 3_2_writer
+      type: writer
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 435  # Process entire CSV
+              run_parallel: true
+              batch_size: 10  # Higher batch size for writer steps
+          paths:
+              writer:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/3_1_copy_output/*"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  spintax: "email_agent/config/user_config/email_templates/danny/email-spintax-3-dte.py"
+
+    # Step 8: Generate fourth email copy (final breakup)
+    - id: 4_1_copy
+      type: copy
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 435  # Process entire CSV
+              run_parallel: true
+              batch_size: 8  # Consistent with other copy steps
+          paths:
+              copy:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/3_2_writer_output/*"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  prompt: "email_agent/config/user_config/prompts/danny/vc-campaign/copy_agent/copy_prompt_email_4_try_1.py"
+
+    # Step 9: Generate fourth email final version
+    - id: 4_2_writer
+      type: writer
+      overrides:
+          processing:
+              start_row: 0
+              end_row: 435  # Process entire CSV
+              run_parallel: true
+              batch_size: 10  # Higher batch size for writer steps
+          paths:
+              writer:
+                  input: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/4_1_copy_output/*"
+                  output: "pipeline_output/pipeline_{{ now|datetime('%Y%m%d_%H%M%S') }}/{{ step.id }}_output"
+                  spintax: "email_agent/config/user_config/email_templates/danny/email-spintax-4-dte.py"
+
+# End with the fourth email writer step
+end_step_id: "4_2_writer" 
